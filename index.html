@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EV Yantrika - India's Certified Used EV Trust Standard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js CDN for lightweight, robust interactive logic -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- FontAwesome for high-quality icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans for UI and Playfair Display for headers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandGreen: '#123824',
+                        brandGold: '#C5A059',
+                        brandGoldHover: '#B08E48',
+                        brandCream: '#FDFBF7',
+                        brandLightGreen: '#E6ECE9',
+                        brandDarkText: '#1F2937'
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        [x-cloak] { display: none !important; }
+        .hero-gradient {
+            background: linear-gradient(135deg, #123824 0%, #081B11 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 30px -10px rgba(18, 56, 36, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-brandCream text-brandDarkText font-sans scroll-smooth">
+
+    <!-- HEADER / NAVIGATION -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-brandLightGreen card-shadow" x-data="{ mobileMenu: false }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-brandGreen flex items-center justify-center text-brandGold border border-brandGold/30">
+                        <i class="fa-solid fa-charging-station text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-2xl tracking-tight text-brandGreen font-serif">EV YANTRIKA</span>
+                        <p class="text-[9px] text-brandGold tracking-widest uppercase font-semibold leading-none">Standardizing Trust</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#market-gaps" class="text-brandGreen hover:text-brandGold font-semibold text-sm transition duration-200">The Challenge</a>
+                    <a href="#solution" class="text-brandGreen hover:text-brandGold font-semibold text-sm transition duration-200">Our Intervention</a>
+                    <a href="#diagnostic" class="text-brandGreen hover:text-brandGold font-semibold text-sm transition duration-200">SOH Simulator</a>
+                    <a href="#revenue" class="text-brandGreen hover:text-brandGold font-semibold text-sm transition duration-200">Revenue Tiers</a>
+                    <a href="#economics" class="text-brandGreen hover:text-brandGold font-semibold text-sm transition duration-200">Economics Tool</a>
+                    <a href="#roadmap" class="text-brandGreen hover:text-brandGold font-semibold text-sm transition duration-200">5-Yr Roadmap</a>
+                    <a href="#diagnostic" class="bg-brandGreen text-white hover:bg-brandGreen/90 px-5 py-2.5 rounded-lg font-bold text-xs border border-brandGold/30 transition duration-200 uppercase tracking-wider">
+                        Get Diagnostic SOH
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center md:hidden">
+                    <button @click="mobileMenu = !mobileMenu" class="text-brandGreen hover:text-brandGold focus:outline-none">
+                        <i class="fa-solid text-2xl" :class="mobileMenu ? 'fa-xmark' : 'fa-bars'"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden bg-white border-t border-brandLightGreen py-4 px-6 space-y-4" x-show="mobileMenu" x-cloak>
+            <a href="#market-gaps" @click="mobileMenu = false" class="block text-brandGreen hover:text-brandGold font-semibold text-sm">The Challenge</a>
+            <a href="#solution" @click="mobileMenu = false" class="block text-brandGreen hover:text-brandGold font-semibold text-sm">Our Intervention</a>
+            <a href="#diagnostic" @click="mobileMenu = false" class="block text-brandGreen hover:text-brandGold font-semibold text-sm">SOH Simulator</a>
+            <a href="#revenue" @click="mobileMenu = false" class="block text-brandGreen hover:text-brandGold font-semibold text-sm">Revenue Tiers</a>
+            <a href="#economics" @click="mobileMenu = false" class="block text-brandGreen hover:text-brandGold font-semibold text-sm">Economics Tool</a>
+            <a href="#roadmap" @click="mobileMenu = false" class="block text-brandGreen hover:text-brandGold font-semibold text-sm">5-Yr Roadmap</a>
+            <a href="#diagnostic" @click="mobileMenu = false" class="block w-full text-center bg-brandGreen text-white hover:bg-brandGreen/90 py-2.5 rounded-lg font-bold text-xs border border-brandGold/30">
+                Get Diagnostic SOH
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero-gradient text-white relative overflow-hidden py-24 lg:py-32">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#C5A059_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Headline Block -->
+            <div class="lg:col-span-7 space-y-6">
+                <span class="inline-block bg-brandGold/20 text-brandGold border border-brandGold/30 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest">
+                    Academic Assignment Project 2026-27
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-serif leading-tight">
+                    आपकी गाड़ी, हमारे लिए सर्वोत्तम प्राथमिकता 
+                    <span class="text-brandGold block mt-2 text-2xl sm:text-3xl font-sans font-light italic">Your Vehicle, Our Highest Priority</span>
+                </h1>
+                <p class="text-lg text-brandLightGreen/80 max-w-2xl leading-relaxed">
+                    India's first verified-trust marketplace standardizing transactions for pre-owned electric vehicles. Powered by decentralized neighborhood garage diagnostics, designed to solve the secondary EV Trust Gap.
+                </p>
+                <div class="pt-2 text-xs text-brandLightGreen/60">
+                    <p><strong>Developed by:</strong> Sankalp Choudhury &bull; Roll Number: UM26111</p>
+                    <p>X-SEED Pre-Course Assignment Task 1 & Task 2</p>
+                </div>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 pt-4">
+                    <a href="#diagnostic" class="bg-brandGold text-brandGreen hover:bg-brandGoldHover px-8 py-4 rounded-xl font-bold transition duration-200 shadow-lg text-center">
+                        Simulate SOH Certificate
+                    </a>
+                    <a href="#economics" class="border border-white/30 text-white hover:bg-white/10 px-8 py-4 rounded-xl font-semibold transition duration-200 text-center">
+                        Economics Dashboard
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Key Projections Block -->
+            <div class="lg:col-span-5 bg-white/5 border border-white/10 backdrop-blur-md rounded-3xl p-8 space-y-6">
+                <h3 class="text-brandGold font-bold text-xs tracking-widest uppercase border-b border-white/10 pb-3 flex items-center justify-between">
+                    <span>Target Market Projections (By 2027)</span>
+                    <i class="fa-solid fa-chart-line text-brandGold"></i>
+                </h3>
+                
+                <div class="space-y-4 text-sm">
+                    <div>
+                        <div class="flex justify-between text-brandLightGreen mb-1">
+                            <span>Electric 2-Wheelers Sales (Annual)</span>
+                            <span class="font-extrabold text-white">25 Lakh Units</span>
+                        </div>
+                        <div class="w-full bg-white/10 h-2 rounded-full overflow-hidden">
+                            <div class="bg-brandGold h-full" style="width: 85%"></div>
+                        </div>
+                        <span class="text-[10px] text-brandGold/70">Compounding over 800x in 9 years across India</span>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-brandLightGreen mb-1">
+                            <span>Used EV Share CAGR (to 2030)</span>
+                            <span class="font-extrabold text-white">25 - 30%</span>
+                        </div>
+                        <div class="w-full bg-white/10 h-2 rounded-full overflow-hidden">
+                            <div class="bg-brandGold h-full" style="width: 75%"></div>
+                        </div>
+                        <span class="text-[10px] text-brandGold/70">Reaching 2.4 Lakh annual units by 2027</span>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-brandLightGreen mb-1">
+                            <span>Electric Bus Sales Volume</span>
+                            <span class="font-extrabold text-white">7,200 Units</span>
+                        </div>
+                        <div class="w-full bg-white/10 h-2 rounded-full overflow-hidden">
+                            <div class="bg-brandGold h-full" style="width: 90%"></div>
+                        </div>
+                        <span class="text-[10px] text-brandGold/70">Accelerated by PM E-DRIVE and municipal STU orders</span>
+                    </div>
+                </div>
+                <p class="text-[9px] text-brandLightGreen/40 text-center italic">Sources: FADA Retail Data, CRISIL & Grand View Research</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- THE USED EV DILEMMA -->
+    <section id="market-gaps" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+            <h2 class="text-xs font-bold text-brandGold uppercase tracking-widest">Secondary Market Gaps</h2>
+            <p class="text-3xl sm:text-4xl font-extrabold text-brandGreen font-serif">The Double Bottleneck Slowing EV Adoption</p>
+            <p class="text-gray-600">While new EV sales scale rapidly, the secondary transaction landscape is constrained by deep operational trust barriers.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Left Card: Trust Gap -->
+            <div class="bg-white rounded-3xl p-8 border border-brandLightGreen card-shadow flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 bg-red-50 text-red-600 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-battery-empty text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-bold text-red-500 uppercase tracking-wider">Primary Obstacle</span>
+                    <h3 class="text-2xl font-extrabold text-brandGreen mt-1 mb-4 font-serif">The Battery Trust Gap</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Buyers struggle to accurately gauge secondary battery depletion. Because they must hedge against potentially paying massive battery replacement costs (ranging between <strong>₹40,000 to ₹1 Lakh</strong>), 2-year-old e-scooters (with 8,000 km run) recover:
+                    </p>
+                    <div class="my-6 bg-red-50/50 rounded-2xl p-6 text-center border border-red-100">
+                        <span class="text-5xl font-black text-red-600 block">&lt; 50%</span>
+                        <span class="text-xs font-bold text-gray-500 uppercase tracking-widest block mt-1">Of Original Asset Value Recovered</span>
+                    </div>
+                    <p class="text-sm text-gray-500">
+                        <strong>No Standardized Checkups:</strong> Only three premium OEMs (Ather, Tata, MG) offer battery assurance directly to original owners. Outside these networks, open peer-to-peer resale transactions are completely uncertified.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Card: Service Bottlenecks -->
+            <div class="bg-white rounded-3xl p-8 border border-brandLightGreen card-shadow flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 bg-orange-50 text-orange-600 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-hourglass-half text-2xl"></i>
+                    </div>
+                    <span class="text-xs font-bold text-orange-500 uppercase tracking-wider">Secondary Obstacle</span>
+                    <h3 class="text-2xl font-extrabold text-brandGreen mt-1 mb-4 font-serif">Ecosystem Service Bottlenecks</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        OEM-dominated networks suffer from massive service backlog, stalling vehicles and damaging consumer sentiment. This system-wide operational strain is highlighted by:
+                    </p>
+                    <div class="my-6 bg-orange-50/50 rounded-2xl p-6 text-center border border-orange-100">
+                        <span class="text-3xl font-black text-orange-600 block">10,466 Complaints</span>
+                        <span class="text-xs font-bold text-gray-500 uppercase tracking-widest block mt-1">Registered vs Ola Electric on National Consumer Helpline</span>
+                    </div>
+                    <p class="text-sm text-gray-500">
+                        <strong>CCPA Active Probe:</strong> This government investigation, prompted by delayed repairs and deliveries (over 3,300 complaints specifically citing repair delays), underscores the critical need for a trusted, independent multi-brand battery diagnostic standard.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR SOLUTION & INTERVENTION -->
+    <section id="solution" class="bg-brandGreen text-white py-24 relative overflow-hidden">
+        <div class="absolute inset-x-0 bottom-0 top-1/2 opacity-5 bg-[radial-gradient(#FFFFFF_1px,transparent_1px)] [background-size:24px_24px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <!-- Left Details Content -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-brandGold font-bold text-xs uppercase tracking-widest">Our Strategic Approach</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold font-serif">Decentralized Trust Built on Local Expertise</h2>
+                    <p class="text-brandLightGreen/80 leading-relaxed text-sm">
+                        Instead of constructing capital-intensive inspection yards, EV Yantrika standardizes battery health evaluation using India’s deep, existing neighborhood garage networks.
+                    </p>
+                    
+                    <div class="space-y-6 pt-4">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-xl bg-brandGold/10 border border-brandGold/30 flex items-center justify-center text-brandGold shrink-0">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-base text-white">Neighborhood Garage Alliances</h4>
+                                <p class="text-brandLightGreen/70 text-xs">We partner with independent multi-brand workshops, empowering them with training instead of duplicating physical infrastructure.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-xl bg-brandGold/10 border border-brandGold/30 flex items-center justify-center text-brandGold shrink-0">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-base text-white">Standardized OBD SOH Scanners</h4>
+                                <p class="text-brandLightGreen/70 text-xs">Partner mechanics are equipped with our specialized diagnostic kits, enabling them to generate credible battery logs.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-xl bg-brandGold/10 border border-brandGold/30 flex items-center justify-center text-brandGold shrink-0">
+                                <i class="fa-solid fa-handshake-slash"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-base text-white">0% Platform Sales Commission</h4>
+                                <p class="text-brandLightGreen/70 text-xs">We charge nothing on successful transactions, maintaining complete diagnostic objectivity with no bias toward list volume.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual STP Card -->
+                <div class="lg:col-span-6">
+                    <div class="bg-white text-brandDarkText rounded-[32px] p-8 border border-brandGold/30 shadow-2xl space-y-6">
+                        <div class="flex justify-between items-center border-b border-brandLightGreen pb-4">
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-brandGold tracking-wider leading-none">Diagnostic Positioning</span>
+                                <h3 class="text-xl font-bold text-brandGreen font-serif mt-1">Platform Alignment</h3>
+                            </div>
+                            <div class="bg-brandGreen/15 text-brandGreen px-3 py-1.5 rounded-lg text-xs font-bold border border-brandGreen/20">
+                                India's Health Standard
+                            </div>
+                        </div>
+
+                        <!-- Segment Cards -->
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="bg-brandCream p-3 rounded-xl border border-brandLightGreen text-center">
+                                <i class="fa-solid fa-motorcycle text-brandGold text-lg mb-1"></i>
+                                <span class="text-[10px] font-bold text-brandGreen block">2-Wheelers</span>
+                            </div>
+                            <div class="bg-brandCream p-3 rounded-xl border border-brandLightGreen text-center">
+                                <i class="fa-solid fa-car text-brandGold text-lg mb-1"></i>
+                                <span class="text-[10px] font-bold text-brandGreen block">4-Wheelers</span>
+                            </div>
+                            <div class="bg-brandCream p-3 rounded-xl border border-brandLightGreen text-center">
+                                <i class="fa-solid fa-bus text-brandGold text-lg mb-1"></i>
+                                <span class="text-[10px] font-bold text-brandGreen block">Municipal Buses</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 text-xs text-gray-600">
+                            <p class="flex items-center">
+                                <i class="fa-solid fa-circle-check text-brandGold mr-2"></i>
+                                <span><strong>Primary target:</strong> Urban EV owners & buyers (22-40 years) in Tier-1 & Tier-2 metros</span>
+                            </p>
+                            <p class="flex items-center">
+                                <i class="fa-solid fa-circle-check text-brandGold mr-2"></i>
+                                <span><strong>Enterprise target:</strong> Municipal STUs with large-scale electric bus fleets</span>
+                            </p>
+                            <p class="flex items-center">
+                                <i class="fa-solid fa-circle-check text-brandGold mr-2"></i>
+                                <span><strong>Value core:</strong> 100% independent diagnostic focus, avoiding conflicts of interest</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE INTERACTIVE BATTERY SOH DIAGNOSTIC SIMULATOR -->
+    <section id="diagnostic" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" x-data="{
+        vehicleClass: '2W',
+        model: 'Ather 450X',
+        year: 2024,
+        odometer: 12000,
+        soh: 0,
+        grade: '',
+        color: '',
+        valueRecovery: '',
+        diagnosed: false,
+        runDiagnostic() {
+            let base = 100;
+            let currentYear = 2026;
+            let age = Math.max(0, currentYear - this.year);
+            
+            // Simulating realistic battery degradation rules
+            let ageDegradation = age * 4.5;
+            let kmDegradation = (this.odometer / 10000) * 5.0;
+            this.soh = Math.max(40, Math.min(100, Math.round(base - ageDegradation - kmDegradation)));
+            
+            if (this.soh >= 90) {
+                this.grade = 'A | Excellent Health';
+                this.color = 'text-emerald-700 bg-emerald-50 border-emerald-200';
+                this.valueRecovery = '80% - 85% Value Retention';
+            } else if (this.soh >= 80) {
+                this.grade = 'B | Good Operating Health';
+                this.color = 'text-blue-700 bg-blue-50 border-blue-200';
+                this.valueRecovery = '65% - 75% Value Retention';
+            } else if (this.soh >= 70) {
+                this.grade = 'C | Fair Health (Moderate Wear)';
+                this.color = 'text-yellow-700 bg-yellow-50 border-yellow-200';
+                this.valueRecovery = '50% - 60% Value Retention';
+            } else {
+                this.grade = 'D | Critical Health (Replacement Risk)';
+                this.color = 'text-red-700 bg-red-50 border-red-200';
+                this.valueRecovery = 'Sub-40% Value - High Risk';
+            }
+            this.diagnosed = true;
+        }
+    }">
+        <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+            <h2 class="text-xs font-bold text-brandGold uppercase tracking-widest">Interactive SOH Certificate Tool</h2>
+            <p class="text-3xl sm:text-4xl font-extrabold text-brandGreen font-serif">Simulate a Certified Battery Diagnostic</p>
+            <p class="text-gray-600">Simulate how EV Yantrika's neighborhood scanner system builds trust. Input a vehicle profile to view a standardized, branded State of Health certificate.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <!-- Parameter Inputs Form -->
+            <div class="lg:col-span-5 bg-white p-8 rounded-[32px] border border-brandLightGreen card-shadow space-y-6">
+                <h3 class="text-xl font-bold text-brandGreen font-serif pb-3 border-b border-brandLightGreen">Diagnostic Configuration</h3>
+                
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-bold text-gray-500 mb-2">Vehicle Category</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" @click="vehicleClass = '2W'; model = 'Ather 450X'" class="py-2.5 rounded-xl border font-bold text-sm transition" :class="vehicleClass === '2W' ? 'bg-brandGreen text-white border-brandGreen' : 'bg-brandCream border-brandLightGreen text-brandGreen hover:bg-brandLightGreen'">
+                            2-Wheeler
+                        </button>
+                        <button type="button" @click="vehicleClass = '4W'; model = 'Tata Nexon EV'" class="py-2.5 rounded-xl border font-bold text-sm transition" :class="vehicleClass === '4W' ? 'bg-brandGreen text-white border-brandGreen' : 'bg-brandCream border-brandLightGreen text-brandGreen hover:bg-brandLightGreen'">
+                            4-Wheeler
+                        </button>
+                        <button type="button" @click="vehicleClass = 'Bus'; model = 'Olectra EV Bus'" class="py-2.5 rounded-xl border font-bold text-sm transition" :class="vehicleClass === 'Bus' ? 'bg-brandGreen text-white border-brandGreen' : 'bg-brandCream border-brandLightGreen text-brandGreen hover:bg-brandLightGreen'">
+                            E-Bus
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-bold text-gray-500 mb-2">Model Selection</label>
+                    <select x-model="model" class="w-full bg-brandCream border border-brandLightGreen rounded-xl py-3 px-4 outline-none font-medium text-brandGreen">
+                        <template x-if="vehicleClass === '2W'">
+                            <optgroup label="Electric Two-Wheelers">
+                                <option value="Ather 450X">Ather 450X</option>
+                                <option value="Ola S1 Pro">Ola S1 Pro</option>
+                                <option value="TVS iQube">TVS iQube</option>
+                                <option value="Bajaj Chetak">Bajaj Chetak EV</option>
+                            </optgroup>
+                        </template>
+                        <template x-if="vehicleClass === '4W'">
+                            <optgroup label="Electric Cars">
+                                <option value="Tata Nexon EV">Tata Nexon EV</option>
+                                <option value="Tata Tiago EV">Tata Tiago EV</option>
+                                <option value="MG Windsor EV">MG Windsor EV</option>
+                                <option value="MG Comet EV">MG Comet EV</option>
+                            </optgroup>
+                        </template>
+                        <template x-if="vehicleClass === 'Bus'">
+                            <optgroup label="Electric Buses">
+                                <option value="Olectra Electric Bus">Olectra Electric Bus</option>
+                                <option value="Tata Starbus EV">Tata Starbus EV</option>
+                                <option value="JBM Ecolife">JBM Ecolife</option>
+                            </optgroup>
+                        </template>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-bold text-gray-500 mb-2">Model Year</label>
+                        <input type="number" x-model.number="year" min="2018" max="2026" class="w-full bg-brandCream border border-brandLightGreen rounded-xl py-3 px-4 outline-none text-brandGreen font-medium">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-bold text-gray-500 mb-2">Odometer Run (KM)</label>
+                        <input type="number" x-model.number="odometer" step="1000" class="w-full bg-brandCream border border-brandLightGreen rounded-xl py-3 px-4 outline-none text-brandGreen font-medium">
+                    </div>
+                </div>
+
+                <button type="button" @click="runDiagnostic()" class="w-full bg-brandGold text-brandGreen hover:bg-brandGoldHover py-4 rounded-xl font-bold transition duration-200 uppercase tracking-wider text-xs">
+                    Run Standard SOH Diagnostic
+                </button>
+            </div>
+
+            <!-- Interactive Certificate Display Card -->
+            <div class="lg:col-span-7">
+                
+                <!-- Idle State visual -->
+                <div x-show="!diagnosed" class="bg-white border-2 border-dashed border-brandGold/30 rounded-[32px] p-12 text-center flex flex-col items-center justify-center min-h-[440px]">
+                    <div class="w-16 h-16 bg-brandGold/10 rounded-full flex items-center justify-center text-brandGold mb-6 border border-brandGold/20">
+                        <i class="fa-solid fa-stamp text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brandGreen font-serif">Diagnostic Report Preview</h3>
+                    <p class="text-gray-500 max-w-sm mt-2 text-sm leading-relaxed">
+                        Adjust parameters on the left and run the diagnostic sequence to generate an official EV Yantrika standardized health certificate.
+                    </p>
+                </div>
+
+                <!-- Active Certificate visual -->
+                <div x-show="diagnosed" x-transition class="bg-white rounded-[32px] border border-brandGold/40 card-shadow p-8 space-y-6 relative overflow-hidden" x-cloak>
+                    <!-- Holographic Stamp Watermark effect -->
+                    <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-brandGold/5 rounded-full border border-brandGold/10 flex items-center justify-center">
+                        <i class="fa-solid fa-stamp text-[100px] text-brandGold/10"></i>
+                    </div>
+
+                    <!-- Certificate Header -->
+                    <div class="flex justify-between items-start border-b border-brandLightGreen pb-4">
+                        <div>
+                            <span class="text-[10px] uppercase font-bold text-brandGold tracking-widest leading-none block">Battery Diagnostics</span>
+                            <span class="text-xl font-bold text-brandGreen font-serif">EV YANTRIKA LOGS</span>
+                        </div>
+                        <div class="text-right text-[10px] text-gray-400">
+                            <p><strong>Certificate ID:</strong> EVY-2026-N991</p>
+                            <p><strong>Standards Frame:</strong> X-SEED 2026-27</p>
+                        </div>
+                    </div>
+
+                    <!-- Main Metadata -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <span class="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">Vehicle Profile</span>
+                            <p class="text-lg font-extrabold text-brandGreen" x-text="model"></p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">Verified Odometer</span>
+                            <p class="text-lg font-extrabold text-brandGreen"><span x-text="odometer"></span> KM</p>
+                        </div>
+                    </div>
+
+                    <!-- Primary Metric Output -->
+                    <div class="bg-brandCream p-6 rounded-2xl border border-brandLightGreen flex flex-col sm:flex-row items-center justify-between gap-6">
+                        <div class="flex items-center space-x-6">
+                            <div class="relative w-24 h-24 bg-brandGreen text-white rounded-full flex items-center justify-center border-4 border-brandGold shadow-md shrink-0">
+                                <div class="text-center">
+                                    <span class="text-2xl font-black block leading-none"><span x-text="soh"></span>%</span>
+                                    <span class="text-[9px] text-brandGold uppercase font-bold">SOH</span>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="text-xs text-gray-400 font-semibold uppercase tracking-wider">Diagnostic Grade</span>
+                                <div class="px-3 py-1 rounded-lg border font-bold text-xs mt-1" :class="color" x-text="grade"></div>
+                            </div>
+                        </div>
+
+                        <div class="text-left sm:text-right">
+                            <span class="text-xs text-gray-400 font-semibold uppercase tracking-wider block">Estimated Value Retention</span>
+                            <span class="text-2xl font-black text-brandGreen" x-text="valueRecovery"></span>
+                        </div>
+                    </div>
+
+                    <!-- Notice / Footnote -->
+                    <div class="text-xs text-gray-500 bg-brandLightGreen/20 p-4 rounded-xl border border-brandLightGreen">
+                        <p class="font-bold text-brandGreen mb-1"><i class="fa-solid fa-circle-info mr-1"></i> Diagnostic Protocol Standard:</p>
+                        <p class="leading-relaxed">This simulation approximates cell wear degradation based on average thermal patterns. The official EV Yantrika certificate requires a physical at-home OBD-II hardware log by an authorized garage technician.</p>
+                    </div>
+
+                    <!-- Certificate Footer -->
+                    <div class="flex justify-between items-center pt-4 border-t border-brandLightGreen">
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                            <span class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider">Independent Trust Standard</span>
+                        </div>
+                        <span class="text-[11px] font-bold text-brandGreen">Sankalp Choudhury &bull; UM26111</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TIERED REVENUE MODEL -->
+    <section id="revenue" class="py-24 bg-brandLightGreen/30 border-y border-brandLightGreen" x-data="{ activeTab: 'consumers' }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <h2 class="text-xs font-bold text-brandGold uppercase tracking-widest">Our Economic Architecture</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-brandGreen font-serif">Sustainable Tiered Monetization</p>
+                <p class="text-gray-600">We align pricing across consumer, enterprise, and access models to sustain high-integrity, objective diagnostics [7].</p>
+            </div>
+
+            <!-- Tabs Controls -->
+            <div class="flex flex-wrap justify-center gap-2 mb-12">
+                <button @click="activeTab = 'consumers'" class="px-6 py-3 rounded-xl font-bold text-sm transition" :class="activeTab === 'consumers' ? 'bg-brandGreen text-white' : 'bg-white border border-brandLightGreen text-brandGreen hover:bg-brandLightGreen'">
+                    01 | General Consumers
+                </button>
+                <button @click="activeTab = 'fleets'" class="px-6 py-3 rounded-xl font-bold text-sm transition" :class="activeTab === 'fleets' ? 'bg-brandGreen text-white' : 'bg-white border border-brandLightGreen text-brandGreen hover:bg-brandLightGreen'">
+                    02 | Commercial Fleets
+                </button>
+                <button @click="activeTab = 'database'" class="px-6 py-3 rounded-xl font-bold text-sm transition" :class="activeTab === 'database' ? 'bg-brandGreen text-white' : 'bg-white border border-brandLightGreen text-brandGreen hover:bg-brandLightGreen'">
+                    03 | Buyer Database Access
+                </button>
+                <button @click="activeTab = 'nocommission'" class="px-6 py-3 rounded-xl font-bold text-sm transition" :class="activeTab === 'nocommission' ? 'bg-brandGreen text-white' : 'bg-white border border-brandLightGreen text-brandGreen hover:bg-brandLightGreen'">
+                    04 | 0% Platform Commission
+                </button>
+            </div>
+
+            <!-- Tab Screens -->
+            <div class="bg-white rounded-[32px] border border-brandLightGreen card-shadow p-8 lg:p-12 max-w-4xl mx-auto">
+                
+                <!-- General Consumers -->
+                <div x-show="activeTab === 'consumers'" x-transition class="space-y-6">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between border-b border-brandLightGreen pb-6">
+                        <div>
+                            <span class="text-xs font-bold text-brandGold uppercase tracking-widest">At-Home Periodic Checkups</span>
+                            <h3 class="text-2xl font-extrabold text-brandGreen font-serif mt-1">General Customer Listings</h3>
+                        </div>
+                        <div class="mt-4 md:mt-0 text-3xl font-black text-brandGreen">
+                            ₹650 <span class="text-sm font-semibold text-gray-500">/ month</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
+                        <div class="space-y-4">
+                            <p class="text-gray-600 leading-relaxed text-sm">
+                                Individual EV owners receive recurring monthly diagnostics to showcase current SOH verification directly to local marketplace buyers [4].
+                            </p>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li><i class="fa-solid fa-circle-check text-brandGold mr-2"></i> On-demand at-home battery checkups [4]</li>
+                                <li><i class="fa-solid fa-circle-check text-brandGold mr-2"></i> Continuous active trust logs for online listing [4]</li>
+                                <li><i class="fa-solid fa-circle-check text-brandGold mr-2"></i> Mechanic dispatch handling included [6]</li>
+                            </ul>
+                        </div>
+                        <div class="bg-brandCream p-6 rounded-2xl border border-brandLightGreen flex flex-col justify-between">
+                            <span class="text-xs font-semibold text-gray-500 uppercase tracking-widest block">Customer Lifetime Value (LTV)</span>
+                            <span class="text-4xl font-extrabold text-brandGreen block mt-2">₹1,950 LTV</span>
+                            <p class="text-xs text-gray-500 mt-2 leading-relaxed">
+                                Calculated on an expected average used EV sales liquidation timeframe of 3 months (3 checkups × ₹650/month) [4].
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Commercial Fleets -->
+                <div x-show="activeTab === 'fleets'" x-transition class="space-y-6" x-cloak>
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between border-b border-brandLightGreen pb-6">
+                        <div>
+                            <span class="text-xs font-bold text-brandGold uppercase tracking-widest">B2B Logistic Asset Auditing</span>
+                            <h3 class="text-2xl font-extrabold text-brandGreen font-serif mt-1">Commercial Fleets & B2B Contracts</h3>
+                        </div>
+                        <div class="mt-4 md:mt-0 text-3xl font-black text-brandGreen">
+                            ₹1,500 - ₹2,000 <span class="text-sm font-semibold text-gray-500">/ setup payment</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
+                        <div class="space-y-4">
+                            <p class="text-gray-600 leading-relaxed text-sm">
+                                Zero monthly listing overhead. A tailored, lifetime B2B setup contract calculated per physical fleet asset [4]. Perfect for large logistics partners, state transport undertakings, and transit fleets [8, 9].
+                            </p>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li><i class="fa-solid fa-circle-check text-brandGold mr-2"></i> Direct API dashboard integration with fleet operation software [4]</li>
+                                <li><i class="fa-solid fa-circle-check text-brandGold mr-2"></i> Standardized certified logs for fleet auctions and liquidation [9]</li>
+                                <li><i class="fa-solid fa-circle-check text-brandGold mr-2"></i> Bulk vehicle verification plans for e-bus systems [8, 10]</li>
+                            </ul>
+                        </div>
+                        <div class="bg-brandCream p-6 rounded-2xl border border-brandLightGreen flex flex-col justify-between">
+                            <span class="text-xs font-semibold text-gray-500 uppercase tracking-widest block">Primary Segment Alignment</span>
+                            <span class="text-xl font-extrabold text-brandGreen block mt-2">Logistics & STU Tenders</span>
+                            <p class="text-xs text-gray-500 mt-2 leading-relaxed">
+                                Specifically designed to pitch and secure long-term government transit board bids and major private commercial logistics operators (such as Zepto, Blinkit, and Zomato fleets) [9, 10].
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database Model -->
+                <div x-show="activeTab === 'database'" x-transition class="space-y-6" x-cloak>
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between border-b border-brandLightGreen pb-6">
+                        <div>
+                            <span class="text-xs font-bold text-brandGold uppercase tracking-widest">Premium Database Search</span>
+                            <h3 class="text-2xl font-extrabold text-brandGreen font-serif mt-1">Buyer Access Subscription</h3>
+                        </div>
+                        <div class="mt-4 md:mt-0 text-3xl font-black text-brandGreen">
+                            ₹100 <span class="text-sm font-semibold text-gray-500">/ month</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
+                        <div class="space-y-4">
+                            <p class="text-gray-600 leading-relaxed text-sm">
+                                Dedicated used EV prospective buyers can subscribe to search verified active listings and purchase exhaustive battery SOH history logs [4].
+                            </p>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li><i class="fa-solid fa-circle-check text-brandGold mr-2"></i> First 2 Months Free to acquire and retain new users [4]</li>
+                                <li><i class="fa-solid fa-circle-check text-brandGold mr-2"></i> Effectively separates casual browsers from serious buyers [4]</li>
+                                <li><i class="fa-solid fa-circle-check text-brandGold mr-2"></i> Open marketplace transparency that builds trust [4]</li>
+                            </ul>
+                        </div>
+                        <div class="bg-brandCream p-6 rounded-2xl border border-brandLightGreen flex flex-col justify-between">
+                            <span class="text-xs font-semibold text-gray-500 uppercase tracking-widest block">Buyer Lifetime Value</span>
+                            <span class="text-4xl font-extrabold text-brandGreen block mt-2">₹100 LTV</span>
+                            <p class="text-xs text-gray-500 mt-2 leading-relaxed">
+                                Calculated based on an expected average 3-month acquisition timeline, factoring in the initial two free promotional months [5].
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Platform Commission -->
+                <div x-show="activeTab === 'nocommission'" x-transition class="space-y-6" x-cloak>
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between border-b border-brandLightGreen pb-6">
+                        <div>
+                            <span class="text-xs font-bold text-brandGold uppercase tracking-widest">Aligned Incentives for Unbiased Trust</span>
+                            <h3 class="text-2xl font-extrabold text-brandGreen font-serif mt-1">Platform Commission Fee</h3>
+                        </div>
+                        <div class="mt-4 md:mt-0 text-3xl font-black text-brandGreen">
+                            ₹0 <span class="text-sm font-semibold text-gray-500">Commission</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
+                        <div class="space-y-4">
+                            <p class="text-gray-600 leading-relaxed text-sm">
+                                Standard listings platforms levy high transaction-based commissions on matched sales. At EV Yantrika, we charge absolutely nothing on final marketplace transactions [5].
+                            </p>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li><i class="fa-solid fa-circle-check text-brandGold mr-2"></i> Objective, unbiased diagnostic verification on every vehicle [5]</li>
+                                <li><i class="fa-solid fa-circle-check text-brandGold mr-2"></i> Smooth peer-to-peer transaction direct match [5]</li>
+                                <li><i class="fa-solid fa-circle-check text-brandGold mr-2"></i> Free liquidation channels to drive regional scale [11]</li>
+                            </ul>
+                        </div>
+                        <div class="bg-brandCream p-6 rounded-2xl border border-brandLightGreen flex flex-col justify-between">
+                            <span class="text-xs font-semibold text-gray-500 uppercase tracking-widest block">Our Operational Philosophy</span>
+                            <span class="text-xl font-extrabold text-brandGreen block mt-2">Pure Diagnostic Focus</span>
+                            <p class="text-xs text-gray-500 mt-2 leading-relaxed">
+                                By remaining decoupled from sales transaction commissions, we protect our objectivity and act strictly as an independent evaluator [11].
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE UNIT ECONOMICS CALCULATOR -->
+    <section id="economics" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" x-data="{
+        listingPrice: 650,
+        mechanicPayout: 400,
+        cac: 200,
+        get contributionMargin() {
+            return this.listingPrice - this.mechanicPayout;
+        },
+        get marginPercentage() {
+            return Math.round((this.contributionMargin / this.listingPrice) * 100);
+        },
+        get ltv() {
+            return this.listingPrice * 3;
+        },
+        get ltvCacRatio() {
+            return (this.ltv / this.cac).toFixed(2);
+        }
+    }">
+        <div class="bg-brandGreen text-white rounded-[40px] p-8 md:p-12 lg:p-16 relative overflow-hidden card-shadow">
+            <div class="absolute inset-0 opacity-5 bg-[radial-gradient(#C5A059_1px,transparent_1px)] [background-size:20px_20px]"></div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Slider Inputs -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-brandGold font-bold text-xs uppercase tracking-widest">Financial Blueprint</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold font-serif">At-Home Unit Economics Simulator</h2>
+                    <p class="text-brandLightGreen/80 text-xs leading-relaxed">
+                        Slide parameters to evaluate how our asset-light decentralized mechanics partnership network operates. Test different pricing, technician fees, and CAC levels to check our contribution margins [5, 12].
+                    </p>
+                    
+                    <div class="space-y-4 pt-4 border-t border-white/10">
+                        <!-- Slider 1 -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-brandLightGreen mb-1">
+                                <span>Customer Listing Fee (Standard: ₹650)</span>
+                                <span class="text-brandGold font-bold" x-text="'₹' + listingPrice"></span>
+                            </div>
+                            <input type="range" min="500" max="1000" step="50" x-model.number="listingPrice" class="w-full accent-brandGold">
+                        </div>
+
+                        <!-- Slider 2 -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-brandLightGreen mb-1">
+                                <span>Technician Payout Fee (Standard: ₹400)</span>
+                                <span class="text-brandGold font-bold" x-text="'₹' + mechanicPayout"></span>
+                            </div>
+                            <input type="range" min="300" max="600" step="50" x-model.number="mechanicPayout" class="w-full accent-brandGold">
+                        </div>
+
+                        <!-- Slider 3 -->
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-brandLightGreen mb-1">
+                                <span>Customer Acquisition Cost (Standard: ₹200)</span>
+                                <span class="text-brandGold font-bold" x-text="'₹' + cac"></span>
+                            </div>
+                            <input type="range" min="100" max="400" step="25" x-model.number="cac" class="w-full accent-brandGold">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Dynamics Metrics Screen -->
+                <div class="lg:col-span-7 bg-white/5 border border-white/15 backdrop-blur-md rounded-3xl p-8 grid grid-cols-2 gap-4">
+                    <div class="bg-white/5 border border-white/10 p-5 rounded-2xl text-center">
+                        <span class="text-[10px] text-brandLightGreen/60 uppercase tracking-widest font-semibold block">Platform Net Margin</span>
+                        <span class="text-3xl font-black text-brandGold block mt-2" x-text="'₹' + contributionMargin"></span>
+                        <span class="text-[10px] text-brandLightGreen/80 block mt-1" x-text="'~' + marginPercentage + '% Contribution Margin'"></span>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 p-5 rounded-2xl text-center">
+                        <span class="text-[10px] text-brandLightGreen/60 uppercase tracking-widest font-semibold block">Calculated LTV/CAC Ratio</span>
+                        <span class="text-3xl font-black text-brandGold block mt-2" x-text="ltvCacRatio + 'x'"></span>
+                        <span class="text-[10px] text-brandLightGreen/80 block mt-1" x-text="'Expected LTV: ₹' + ltv"></span>
+                    </div>
+
+                    <div class="col-span-2 bg-brandGreen/40 border border-brandGold/20 p-5 rounded-2xl">
+                        <h4 class="text-brandGold font-bold text-xs uppercase tracking-wider mb-2 flex items-center">
+                            <i class="fa-solid fa-circle-check mr-1.5"></i> Model Soundness Check:
+                        </h4>
+                        <p class="text-brandLightGreen/90 text-xs leading-relaxed">
+                            Under default configuration, EV Yantrika yields a massive <strong>9.75x LTV/CAC ratio</strong> (₹1,950 LTV / ₹200 CAC) with a lean **~38% platform contribution margin** [12]. By removing high OEM referral fees and using grassroots co-marketing referrals, we maintain a highly capital-efficient, profitable diagnostic model [5, 6, 12].
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- GO-TO-MARKET RETAIL & ENTERPRISE STRATEGY -->
+    <section class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+            <h2 class="text-xs font-bold text-brandGold uppercase tracking-widest">Growth Vector</h2>
+            <p class="text-3xl sm:text-4xl font-extrabold text-brandGreen font-serif">Grassroots Go-To-Market Execution</p>
+            <p class="text-gray-600">We scale rapidly across India through localized mechanic partnerships and strategic municipal contracts [6, 10].</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Retail Channel: Mechanic Alliances -->
+            <div class="bg-white rounded-3xl p-8 border border-brandLightGreen card-shadow space-y-6">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-brandGreen text-brandGold rounded-2xl flex items-center justify-center border border-brandGold/20 shrink-0">
+                        <i class="fa-solid fa-gears text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-brandGold tracking-wider leading-none">Core B2C Channel</span>
+                        <h3 class="text-xl font-extrabold text-brandGreen font-serif">Certified Local Mechanic Program</h3>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    Rather than building high-overhead proprietary testing centers, we form co-marketing alliances with trusted neighborhood multi-brand independent workshops [6].
+                </p>
+                
+                <div class="space-y-3 pt-2">
+                    <div class="flex items-start space-x-3 text-xs text-gray-600">
+                        <i class="fa-solid fa-angle-right text-brandGold mt-0.5"></i>
+                        <span><strong>OBD Diagnostic Training:</strong> We train local mechanics and equip them with standardized EV Yantrika battery SOH scanners [6].</span>
+                    </div>
+                    <div class="flex items-start space-x-3 text-xs text-gray-600">
+                        <i class="fa-solid fa-angle-right text-brandGold mt-0.5"></i>
+                        <span><strong>Guaranteed Mechanic Payout:</strong> Mechanics earn solid payouts of <strong>₹400 per diagnostic</strong> check [6].</span>
+                    </div>
+                    <div class="flex items-start space-x-3 text-xs text-gray-600">
+                        <i class="fa-solid fa-angle-right text-brandGold mt-0.5"></i>
+                        <span><strong>Organic Referrals:</strong> Participating garages benefit from exclusive repair referrals for non-battery mechanical repairs, securing community trust [6].</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enterprise Channel: Fleet Direct Outreach -->
+            <div class="bg-white rounded-3xl p-8 border border-brandLightGreen card-shadow space-y-6">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-brandGreen text-brandGold rounded-2xl flex items-center justify-center border border-brandGold/20 shrink-0">
+                        <i class="fa-solid fa-city text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] uppercase font-bold text-brandGold tracking-wider leading-none">Core B2B Channel</span>
+                        <h3 class="text-xl font-extrabold text-brandGreen font-serif">Fleet & Government Partnerships</h3>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    We secure bulk volume contracts by targeting state-owned municipal transport undertakings and commercial logistics providers [8, 10].
+                </p>
+                
+                <div class="space-y-3 pt-2">
+                    <div class="flex items-start space-x-3 text-xs text-gray-600">
+                        <i class="fa-solid fa-angle-right text-brandGold mt-0.5"></i>
+                        <span><strong>Municipal Bus Integrations:</strong> We submit direct tenders to State Transport Undertakings (STUs) to standard-certify their rapidly expanding bus fleets [10].</span>
+                    </div>
+                    <div class="flex items-start space-x-3 text-xs text-gray-600">
+                        <i class="fa-solid fa-angle-right text-brandGold mt-0.5"></i>
+                        <span><strong>Commercial Logistics B2B Contracts:</strong> We deploy bulk lifetime health listing contracts to regional delivery networks (like Zepto, Blinkit, and Zomato partners) [9].</span>
+                    </div>
+                    <div class="flex items-start space-x-3 text-xs text-gray-600">
+                        <i class="fa-solid fa-angle-right text-brandGold mt-0.5"></i>
+                        <span><strong>Standard Trust Clearance:</strong> Positioning our health certification as a mandatory clearance benchmark for fleet vehicle liquidations [9].</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5-YEAR SCALING ROADMAP -->
+    <section id="roadmap" class="py-24 bg-brandGreen text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5 bg-[radial-gradient(#FFFFFF_1px,transparent_1px)] [background-size:24px_24px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-20">
+                <h2 class="text-xs font-bold text-brandGold uppercase tracking-widest">Growth Roadmap</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold font-serif">Our 5-Year Scaling Vision</p>
+                <p class="text-brandLightGreen/70">From proof-of-concept diagnostic listings to becoming India's de-facto decentralized EV health evaluation standard.</p>
+            </div>
+
+            <!-- Roadmap Horizontal Timeline Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-8 relative">
+                
+                <!-- Year 1 -->
+                <div class="space-y-4 relative">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 rounded-full bg-brandGold text-brandGreen font-black text-sm flex items-center justify-center shrink-0 shadow-lg">
+                            Y1
+                        </div>
+                        <div class="h-0.5 bg-brandGold/30 grow hidden md:block"></div>
+                    </div>
+                    <h4 class="font-bold text-lg text-brandGold">Launch & Prove</h4>
+                    <p class="text-xs text-brandLightGreen/80 leading-relaxed">
+                        Deploy our search database and certified at-home battery diagnostics across India's top 12 metro cities [12].
+                    </p>
+                </div>
+
+                <!-- Year 2 -->
+                <div class="space-y-4 relative">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 rounded-full bg-brandGold/15 border border-brandGold text-brandGold font-black text-sm flex items-center justify-center shrink-0">
+                            Y2
+                        </div>
+                        <div class="h-0.5 bg-brandGold/30 grow hidden md:block"></div>
+                    </div>
+                    <h4 class="font-bold text-lg text-white">Public Fleets</h4>
+                    <p class="text-xs text-brandLightGreen/80 leading-relaxed">
+                        Approach municipal & state governments owning EV bus fleets; expand regional hubs into Tier-2/3 cities [12].
+                    </p>
+                </div>
+
+                <!-- Year 3 -->
+                <div class="space-y-4 relative">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 rounded-full bg-brandGold/15 border border-brandGold text-brandGold font-black text-sm flex items-center justify-center shrink-0">
+                            Y3
+                        </div>
+                        <div class="h-0.5 bg-brandGold/30 grow hidden md:block"></div>
+                    </div>
+                    <h4 class="font-bold text-lg text-white">Enter 4-Wheelers</h4>
+                    <p class="text-xs text-brandLightGreen/80 leading-relaxed">
+                        Introduce diagnostic testing standards and database lookup services for consumer electric cars [8].
+                    </p>
+                </div>
+
+                <!-- Year 4 -->
+                <div class="space-y-4 relative">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 rounded-full bg-brandGold/15 border border-brandGold text-brandGold font-black text-sm flex items-center justify-center shrink-0">
+                            Y4
+                        </div>
+                        <div class="h-0.5 bg-brandGold/30 grow hidden md:block"></div>
+                    </div>
+                    <h4 class="font-bold text-lg text-white">Repair Services</h4>
+                    <p class="text-xs text-brandLightGreen/80 leading-relaxed">
+                        Leverage our trained neighborhood mechanic network to offer high-demand paid on-site repair services [8].
+                    </p>
+                </div>
+
+                <!-- Year 5 -->
+                <div class="space-y-4 relative">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 rounded-full bg-brandGold/15 border border-brandGold text-brandGold font-black text-sm flex items-center justify-center shrink-0">
+                            Y5
+                        </div>
+                    </div>
+                    <h4 class="font-bold text-lg text-white">Pan-India Standard</h4>
+                    <p class="text-xs text-brandLightGreen/80 leading-relaxed">
+                        Achieve de-facto trust standard certification, scaling OEM data partnerships and regional export operations [8].
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER & REFERENCES -->
+    <footer class="bg-white border-t border-brandLightGreen py-16 text-gray-500 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8">
+            
+            <div class="md:col-span-4 space-y-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-lg bg-brandGreen flex items-center justify-center text-brandGold">
+                        <i class="fa-solid fa-charging-station text-sm"></i>
+                    </div>
+                    <span class="font-bold text-lg text-brandGreen font-serif">EV YANTRIKA</span>
+                </div>
+                <p class="text-xs leading-relaxed max-w-sm">
+                    India's first decentralized trust ecosystem. Solving the battery trust gap with standardized diagnostic standards and neighborhood mechanic garage alliances [6, 11].
+                </p>
+                <p class="text-[10px] text-gray-400">
+                    &copy; 2026 EV Yantrika. Sankalp Choudhury (Roll UM26111) [3, 13]. All Rights Reserved.
+                </p>
+            </div>
+
+            <!-- Reference Publications Links -->
+            <div class="md:col-span-8 space-y-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-brandGreen block">CRISIL & Academic References</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                    <div class="space-y-2">
+                        <p><strong>[3]</strong> Grand View Research - India EV Market Size Report, 2030 (USD 8.49B in 2024 & 40.7% CAGR) [9].</p>
+                        <p><strong>[14]</strong> FADA Retail Data via Business Standard & The Tribune EV surge publications [9].</p>
+                        <p><strong>[1]</strong> Cornell SC Johnson College - India's Emerging EV Market (Two-Wheelers &gt;50% Sales) [15].</p>
+                    </div>
+                    <div class="space-y-2">
+                        <p><strong>[2]</strong> CarArth Research - Resale Value Trends of Used EVs in India (25-30% Used CAGR) [15].</p>
+                        <p><strong>[7]</strong> CCPA Service Delay Investigations vs. Ola Electric, National Consumer Helpline [7, 16].</p>
+                        <p><strong>[4]</strong> Tata Motors, Ather, and MG HV battery warranties comparison data [16].</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
